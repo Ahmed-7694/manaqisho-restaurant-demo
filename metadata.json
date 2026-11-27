@@ -1,0 +1,6 @@
+{
+  "name": "مناقيشو | Manaqeesho — مخبز وأفران",
+  "description": "نقدم أشهى المناقيش الشامية على الحطب، المعجنات الطازجة والحلويات الشرقية مع طلب فوري عبر واتساب.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

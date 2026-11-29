@@ -28,6 +28,8 @@
     font-family: "Readex Pro", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
@@ -35,6 +37,8 @@
     background-color: var(--hearth-surface);
     color: var(--hearth-ink);
     min-height: 100vh;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   button:not(:disabled),

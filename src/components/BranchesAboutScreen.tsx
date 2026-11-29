@@ -128,9 +128,9 @@ export function BranchesAboutScreen({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 space-y-12 sm:space-y-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 space-y-10 sm:space-y-16 min-w-0">
       {/* Top Breadcrumb & Status */}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 text-[#424843]">
           <button
             type="button"
@@ -152,17 +152,17 @@ export function BranchesAboutScreen({
         </span>
       </div>
 
-      {/* Hero Split + 2 Metric Cards (Matching Screenshot 2) */}
+      {/* Hero Split + 2 Metric Cards */}
       <section
         ref={branchesRef}
-        className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center"
       >
-        <div className="lg:col-span-7 space-y-3">
+        <div className="lg:col-span-7 space-y-3 min-w-0">
           <p className="text-xs font-bold text-[#815500]">
             {lang === 'ar' ? 'دفء الحطب وأصالة المخبز الشامي' : 'Woodfire Warmth & Heritage'}
           </p>
           <h1
-            className="text-3xl sm:text-[42px] font-extrabold leading-[1.2] text-[#1e1b14]"
+            className="text-2xl sm:text-[42px] font-extrabold leading-[1.22] text-[#1e1b14]"
             style={{ textWrap: 'balance' }}
           >
             {lang === 'ar'
@@ -176,25 +176,29 @@ export function BranchesAboutScreen({
           </p>
         </div>
 
-        <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-          <div className="hearth-card rounded-2xl p-5 space-y-3">
+        <div className="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4 min-w-0">
+          <div className="hearth-card rounded-2xl p-4 sm:p-5 space-y-2.5 min-w-0">
             <div className="w-9 h-9 rounded-full bg-[#ffddb2] text-[#714b00] flex items-center justify-center">
               <Store className="w-4 h-4" aria-hidden="true" />
             </div>
             <div>
-              <div className="text-3xl font-extrabold text-[#1e1b14] tabular-nums">3</div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#1e1b14] tabular-nums">
+                3
+              </div>
               <div className="text-xs text-[#424843]">
                 {lang === 'ar' ? 'فروع رئيسية في الخدمة' : 'Active Flagship Branches'}
               </div>
             </div>
           </div>
 
-          <div className="hearth-card rounded-2xl p-5 space-y-3">
+          <div className="hearth-card rounded-2xl p-4 sm:p-5 space-y-2.5 min-w-0">
             <div className="w-9 h-9 rounded-full bg-[#cbead4] text-[#193325] flex items-center justify-center">
               <Flame className="w-4 h-4" aria-hidden="true" />
             </div>
             <div>
-              <div className="text-3xl font-extrabold text-[#1e1b14] tabular-nums">450°</div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#1e1b14] tabular-nums">
+                450°
+              </div>
               <div className="text-xs text-[#424843]">
                 {lang === 'ar' ? 'حرارة بيت النار الحجري' : 'Stone Hearth Temperature'}
               </div>
@@ -205,14 +209,14 @@ export function BranchesAboutScreen({
 
       {/* Interactive Branch Map & 3 Branch Cards */}
       <section className="space-y-6">
-        <div className="hearth-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div className="hearth-card rounded-2xl p-4 sm:p-6 space-y-4 sm:space-y-5 min-w-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-full bg-[#193325] text-[#fff8ef] flex items-center justify-center shrink-0">
                 <MapPin className="w-5 h-5" aria-hidden="true" />
               </div>
-              <div>
-                <h2 className="text-lg font-extrabold text-[#1e1b14]">
+              <div className="min-w-0">
+                <h2 className="text-base sm:text-lg font-extrabold text-[#1e1b14]">
                   {lang === 'ar'
                     ? 'خريطة الفروع ومواعيد الاستقبال'
                     : 'Branch Locator & Reception Hours'}
@@ -225,7 +229,7 @@ export function BranchesAboutScreen({
               </div>
             </div>
 
-            <div className="flex items-center gap-2 overflow-x-auto pb-1">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setBranchFilter('all')}
@@ -261,8 +265,8 @@ export function BranchesAboutScreen({
           />
         </div>
 
-        {/* 3 Branch Detail Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Branch Detail Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
           {visibleBranches.map((branch) => {
             const badgeStyle =
               branch.badgeVariant === 'amber'
@@ -274,14 +278,14 @@ export function BranchesAboutScreen({
             return (
               <article
                 key={branch.id}
-                className="hearth-card rounded-2xl p-5 flex flex-col justify-between gap-5"
+                className="hearth-card rounded-2xl p-5 flex flex-col justify-between gap-5 min-w-0"
               >
-                <div className="space-y-3">
+                <div className="space-y-3 min-w-0">
                   <div className="flex items-center justify-between gap-2">
                     <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeStyle}`}>
                       {branch.badge[lang]}
                     </span>
-                    <Store className="w-4 h-4 text-[#424843]" aria-hidden="true" />
+                    <Store className="w-4 h-4 text-[#424843] shrink-0" aria-hidden="true" />
                   </div>
 
                   <h3 className="text-lg font-extrabold text-[#1e1b14]">
@@ -300,18 +304,18 @@ export function BranchesAboutScreen({
                   </div>
 
                   <div className="rounded-xl bg-[#faf3e7] p-3 space-y-1.5 text-xs">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 text-[#424843]">
-                        <Sun className="w-3.5 h-3.5 text-[#e2a23b]" />
+                        <Sun className="w-3.5 h-3.5 text-[#e2a23b] shrink-0" />
                         <span>{lang === 'ar' ? 'الفترة الصباحية:' : 'Morning:'}</span>
                       </span>
                       <span className="font-bold text-[#1e1b14] tabular-nums">
                         {branch.morningHours[lang]}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 text-[#424843]">
-                        <Moon className="w-3.5 h-3.5 text-[#193325]" />
+                        <Moon className="w-3.5 h-3.5 text-[#193325] shrink-0" />
                         <span>{lang === 'ar' ? 'الفترة المسائية:' : 'Evening:'}</span>
                       </span>
                       <span className="font-bold text-[#1e1b14] tabular-nums">
@@ -330,7 +334,7 @@ export function BranchesAboutScreen({
                     rel="noopener noreferrer"
                     className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#f4ede1] hover:bg-[#e8e2d6] text-[#193325] text-xs font-bold transition-colors"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                     <span>{lang === 'ar' ? 'الموقع بالخريطة' : 'Open Map'}</span>
                   </a>
 
@@ -344,7 +348,7 @@ export function BranchesAboutScreen({
                     rel="noopener noreferrer"
                     onClick={() => onTrackWhatsAppClick(branch.name[lang])}
                     aria-label={lang === 'ar' ? 'واتساب الفرع' : 'Branch WhatsApp'}
-                    className="p-2.5 rounded-xl bg-[#feba51] hover:bg-[#e2a23b] text-[#1e1b14] transition-colors"
+                    className="p-2.5 rounded-xl bg-[#feba51] hover:bg-[#e2a23b] text-[#1e1b14] transition-colors shrink-0"
                   >
                     <WhatsAppGlyph className="w-4 h-4" />
                   </a>
@@ -355,14 +359,14 @@ export function BranchesAboutScreen({
         </div>
       </section>
 
-      {/* Our Heritage Story Section (Fixed Non-Overlapping Collage matching Screenshot 2) */}
+      {/* Our Heritage Story Section */}
       <section
         ref={aboutRef}
-        className="rounded-3xl bg-[#193325] text-[#fff8ef] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
+        className="rounded-3xl bg-[#193325] text-[#fff8ef] p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center"
       >
-        <div className="lg:col-span-6 space-y-6">
+        <div className="lg:col-span-6 space-y-5 min-w-0">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#feba51] text-xs font-bold">
-            <Award className="w-3.5 h-3.5" aria-hidden="true" />
+            <Award className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>
               {lang === 'ar' ? 'حكايتنا مع الفرن التراثي' : 'Our Heritage Hearth Story'}
             </span>
@@ -416,18 +420,18 @@ export function BranchesAboutScreen({
           </div>
         </div>
 
-        {/* Clean 2x2 Bento Collage (Zero Overlapping Text) */}
-        <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-          <div className="rounded-2xl overflow-hidden aspect-[4/5] bg-[#2f4a3a]">
+        {/* Clean Bento Collage */}
+        <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
+          <div className="rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-[4/5] bg-[#2f4a3a]">
             <HearthImage
               src="/src/assets/images/artisan_baker_stone_oven_1795777370084.jpg"
               alt={lang === 'ar' ? 'خباز مناقيشو أمام فرن الحطب' : 'Manaqeesho baker at stone hearth'}
-              className="w-full h-full object-cover"
+              className="block w-full h-full object-cover"
             />
           </div>
 
           <div className="flex flex-col gap-4">
-            <div className="rounded-2xl bg-[#feba51] text-[#1e1b14] p-5 flex-1 flex flex-col justify-between">
+            <div className="rounded-2xl bg-[#feba51] text-[#1e1b14] p-5 flex-1 flex flex-col justify-between gap-3">
               <Clock className="w-6 h-6 text-[#193325]" aria-hidden="true" />
               <div>
                 <div className="text-lg font-extrabold">
@@ -445,14 +449,16 @@ export function BranchesAboutScreen({
               <HearthImage
                 src="/src/assets/images/manakish_zaatar_royal_1795776564799.jpg"
                 alt={lang === 'ar' ? 'منقوشة زعتر بري طازجة' : 'Fresh wild zaatar manousheh'}
-                className="w-full h-full object-cover"
+                className="block w-full h-full object-cover"
               />
             </div>
           </div>
 
-          <div className="col-span-2 rounded-2xl bg-[#2f4a3a] border border-white/10 px-6 py-4 flex items-center justify-between gap-4">
-            <div className="text-3xl font-extrabold text-[#feba51] tabular-nums">100%</div>
-            <p className="text-sm font-semibold text-[#fff8ef]">
+          <div className="sm:col-span-2 rounded-2xl bg-[#2f4a3a] border border-white/10 px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
+            <div className="text-2xl sm:text-3xl font-extrabold text-[#feba51] tabular-nums shrink-0">
+              100%
+            </div>
+            <p className="text-xs sm:text-sm font-semibold text-[#fff8ef]">
               {lang === 'ar'
                 ? 'مكونات طبيعية ونقية بلا مواد حافظة'
                 : 'Pure natural ingredients with zero preservatives'}
@@ -461,13 +467,12 @@ export function BranchesAboutScreen({
         </div>
       </section>
 
-      {/* Contact & Event Booking Form (Matching Screenshot 2 Bottom) */}
+      {/* Contact & Event Booking Form */}
       <section
         ref={contactRef}
         className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
       >
-        {/* Left / Start Info Panel */}
-        <div className="lg:col-span-5 rounded-2xl bg-[#f4ede1] border border-[#2f4a3a]/10 p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div className="lg:col-span-5 rounded-2xl bg-[#f4ede1] border border-[#2f4a3a]/10 p-5 sm:p-8 flex flex-col justify-between gap-6 min-w-0">
           <div className="space-y-3">
             <p className="text-xs font-bold text-[#815500]">
               {lang === 'ar' ? 'تواصل مباشر وسريع' : 'Direct & Fast Hospitality'}
@@ -493,13 +498,15 @@ export function BranchesAboutScreen({
               )}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => onTrackWhatsAppClick(lang === 'ar' ? 'واتساب الإدارة' : 'Direct WhatsApp')}
+              onClick={() =>
+                onTrackWhatsAppClick(lang === 'ar' ? 'واتساب الإدارة' : 'Direct WhatsApp')
+              }
               className="flex items-center gap-3 rounded-xl bg-white p-3.5 border border-[#2f4a3a]/10 hover:border-[#e2a23b] transition-colors"
             >
               <div className="w-9 h-9 rounded-full bg-[#ffddb2] text-[#714b00] flex items-center justify-center shrink-0">
                 <WhatsAppGlyph className="w-4 h-4" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="text-[11px] text-[#424843]">
                   {lang === 'ar' ? 'واتساب الطلبات والمناسبات المباشر' : 'Direct WhatsApp Hotline'}
                 </div>
@@ -513,11 +520,13 @@ export function BranchesAboutScreen({
               <div className="w-9 h-9 rounded-full bg-[#cbead4] text-[#193325] flex items-center justify-center shrink-0">
                 <Mail className="w-4 h-4" aria-hidden="true" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="text-[11px] text-[#424843]">
                   {lang === 'ar' ? 'البريد الإلكتروني للطلبات الخاصة' : 'Catering Email'}
                 </div>
-                <div className="text-sm font-bold text-[#193325]">catering@manaqeesho.com</div>
+                <div className="text-sm font-bold text-[#193325] truncate">
+                  catering@manaqeesho.com
+                </div>
               </div>
             </div>
 
@@ -525,7 +534,7 @@ export function BranchesAboutScreen({
               <div className="w-9 h-9 rounded-full bg-[#e8e2d6] text-[#492502] flex items-center justify-center shrink-0">
                 <Phone className="w-4 h-4" aria-hidden="true" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="text-[11px] text-[#424843]">
                   {lang === 'ar' ? 'خدمة العملاء والشكاوى' : 'Customer Care'}
                 </div>
@@ -543,13 +552,12 @@ export function BranchesAboutScreen({
           </p>
         </div>
 
-        {/* Right / End Form Card */}
         <form
           onSubmit={handleSubmitWhatsApp}
-          className="lg:col-span-7 hearth-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5"
+          className="lg:col-span-7 hearth-card rounded-2xl p-5 sm:p-8 flex flex-col justify-between gap-5 min-w-0"
         >
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="text-xl font-extrabold text-[#1e1b14]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-lg sm:text-xl font-extrabold text-[#1e1b14]">
               {lang === 'ar' ? 'أرسل استفسارك أو احجز طلبك' : 'Send Your Inquiry or Book an Order'}
             </h3>
             <span className="px-3 py-1 rounded-full bg-[#ffddb2] text-[#714b00] text-[11px] font-bold">
@@ -558,7 +566,7 @@ export function BranchesAboutScreen({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
+            <div className="min-w-0">
               <label htmlFor="contact-name" className="block text-xs font-bold text-[#193325] mb-1.5">
                 {lang === 'ar' ? 'الاسم الكريم *' : 'Full Name *'}
               </label>
@@ -572,7 +580,7 @@ export function BranchesAboutScreen({
               />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label htmlFor="contact-phone" className="block text-xs font-bold text-[#193325] mb-1.5">
                 {lang === 'ar' ? 'رقم الجوال (واتساب) *' : 'Mobile (WhatsApp) *'}
               </label>
@@ -586,7 +594,7 @@ export function BranchesAboutScreen({
               />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label htmlFor="contact-branch" className="block text-xs font-bold text-[#193325] mb-1.5">
                 {lang === 'ar' ? 'اختر الفرع المعني *' : 'Select Branch *'}
               </label>
@@ -604,7 +612,7 @@ export function BranchesAboutScreen({
               </select>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label htmlFor="contact-type" className="block text-xs font-bold text-[#193325] mb-1.5">
                 {lang === 'ar' ? 'نوع الطلب أو الرسالة *' : 'Request Type *'}
               </label>
@@ -652,12 +660,12 @@ export function BranchesAboutScreen({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
             <button
               type="submit"
               className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#feba51] hover:bg-[#e2a23b] text-[#1e1b14] text-sm font-extrabold hearth-golden-shadow transition-colors whitespace-nowrap"
             >
-              <Send className="w-4 h-4" aria-hidden="true" />
+              <Send className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>
                 {lang === 'ar' ? 'إرسال عبر الواتساب فوراً' : 'Send via WhatsApp Now'}
               </span>
@@ -668,7 +676,7 @@ export function BranchesAboutScreen({
               onClick={handleEmailFallback}
               className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full border border-[#2f4a3a]/20 hover:bg-[#faf3e7] text-[#193325] text-xs font-bold transition-colors whitespace-nowrap"
             >
-              <Mail className="w-4 h-4" aria-hidden="true" />
+              <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{lang === 'ar' ? 'إرسال بالبريد' : 'Send Email'}</span>
             </button>
           </div>

@@ -63,7 +63,7 @@ export function HomeScreen({
   };
 
   return (
-    <div className="space-y-14 sm:space-y-20 pb-12">
+    <div className="space-y-12 sm:space-y-20 pb-8 min-w-0">
       {/* Optional Live Promo Banner from Dashboard */}
       {promo.active && (
         <div className="bg-[#193325] text-[#fff8ef] py-2.5 px-4 text-center text-xs sm:text-sm font-semibold">
@@ -75,14 +75,14 @@ export function HomeScreen({
         </div>
       )}
 
-      {/* 1. Split Hero Section (Matching Screenshot 3) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-6 sm:pt-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      {/* 1. Split Hero Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-5 sm:pt-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
           {/* Typography & Conversion Column */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e8e2d6] text-[#193325] text-xs font-bold">
-              <Flame className="w-3.5 h-3.5 text-[#764a23]" aria-hidden="true" />
-              <span>
+          <div className="lg:col-span-6 space-y-5 sm:space-y-6 min-w-0">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e8e2d6] text-[#193325] text-xs font-bold max-w-full">
+              <Flame className="w-3.5 h-3.5 text-[#764a23] shrink-0" aria-hidden="true" />
+              <span className="truncate">
                 {lang === 'ar'
                   ? 'عجين مخمر طبيعياً على الحطب'
                   : 'Naturally Fermented Woodfired Dough'}
@@ -90,7 +90,7 @@ export function HomeScreen({
             </div>
 
             <h1
-              className="text-3xl sm:text-[42px] lg:text-[48px] font-extrabold leading-[1.2] text-[#1e1b14]"
+              className="text-[28px] sm:text-[42px] lg:text-[48px] font-extrabold leading-[1.22] text-[#1e1b14]"
               style={{ textWrap: 'balance' }}
             >
               {lang === 'ar' ? (
@@ -112,19 +112,19 @@ export function HomeScreen({
               )}
             </h1>
 
-            <p className="text-[15px] sm:text-base leading-relaxed text-[#424843] max-w-lg">
+            <p className="text-sm sm:text-base leading-relaxed text-[#424843] max-w-lg">
               {lang === 'ar'
                 ? 'نخبز يومياً بشغف النكهة الشامية الأصيلة. خمائر طبيعية ترتاح 24 ساعة، وزيت زيتون بكر معصور على البارد، يمتزج بأجود أنواع الزعتر الجبلي والأجبان البلدية المعتّقة.'
                 : 'Baked daily with authentic Levantine craft. 24-hour fermented dough, cold-pressed extra virgin olive oil, wild mountain thyme, and aged artisanal cheeses.'}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5">
+            <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => onNavigate('menu')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#815500] hover:bg-[#643b15] text-white text-sm font-bold transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-[#815500] hover:bg-[#643b15] text-white text-sm font-bold transition-colors whitespace-nowrap shrink-0"
               >
-                <Utensils className="w-4 h-4" aria-hidden="true" />
+                <Utensils className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{lang === 'ar' ? 'شوف المنيو' : 'View Menu'}</span>
               </button>
 
@@ -136,47 +136,49 @@ export function HomeScreen({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => onTrackWhatsAppClick(lang === 'ar' ? 'طلب مباشر' : 'Direct Order')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#193325] hover:bg-[#2f4a3a] text-[#fff8ef] text-sm font-bold transition-colors whitespace-nowrap shrink-0"
+                onClick={() =>
+                  onTrackWhatsAppClick(lang === 'ar' ? 'طلب مباشر' : 'Direct Order')
+                }
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-[#193325] hover:bg-[#2f4a3a] text-[#fff8ef] text-sm font-bold transition-colors whitespace-nowrap shrink-0"
               >
-                <WhatsAppGlyph className="w-4 h-4" />
+                <WhatsAppGlyph className="w-4 h-4 shrink-0" />
                 <span>{lang === 'ar' ? 'اطلب عبر واتساب' : 'Order via WhatsApp'}</span>
               </a>
             </div>
 
             {/* 3 Hero Proof Metrics */}
-            <div className="grid grid-cols-3 gap-4 pt-5 border-t border-[#2f4a3a]/10 max-w-lg">
-              <div>
-                <div className="text-xl sm:text-2xl font-extrabold text-[#1e1b14] tabular-nums">
+            <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-4 sm:pt-5 border-t border-[#2f4a3a]/10 max-w-lg">
+              <div className="min-w-0">
+                <div className="text-base sm:text-2xl font-extrabold text-[#1e1b14] tabular-nums">
                   {lang === 'ar' ? '12 دقيقة' : '12 min'}
                 </div>
-                <div className="text-xs text-[#424843]">
-                  {lang === 'ar' ? 'متوسط سرعة الإعداد' : 'Avg. Hearth Bake'}
+                <div className="text-[11px] sm:text-xs text-[#424843]">
+                  {lang === 'ar' ? 'متوسط الإعداد' : 'Avg. Hearth Bake'}
                 </div>
               </div>
-              <div>
-                <div className="text-xl sm:text-2xl font-extrabold text-[#1e1b14] tabular-nums">
+              <div className="min-w-0">
+                <div className="text-base sm:text-2xl font-extrabold text-[#1e1b14] tabular-nums">
                   100%
                 </div>
-                <div className="text-xs text-[#424843]">
-                  {lang === 'ar' ? 'مكونات بلدية فاخرة' : 'Pure Local Pantry'}
+                <div className="text-[11px] sm:text-xs text-[#424843]">
+                  {lang === 'ar' ? 'مكونات بلدية' : 'Pure Pantry'}
                 </div>
               </div>
-              <div>
-                <div className="text-xl sm:text-2xl font-extrabold text-[#1e1b14] tabular-nums inline-flex items-center gap-1">
+              <div className="min-w-0">
+                <div className="text-base sm:text-2xl font-extrabold text-[#1e1b14] tabular-nums inline-flex items-center gap-1">
                   <span>4.9</span>
-                  <Star className="w-4 h-4 fill-[#e2a23b] text-[#e2a23b]" aria-hidden="true" />
+                  <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-[#e2a23b] text-[#e2a23b]" aria-hidden="true" />
                 </div>
-                <div className="text-xs text-[#424843]">
-                  {lang === 'ar' ? 'تقييم أكثر من 5,000 زبون' : '5,000+ Guest Reviews'}
+                <div className="text-[11px] sm:text-xs text-[#424843]">
+                  {lang === 'ar' ? '+5,000 زبون' : '5,000+ Reviews'}
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Hero Visual Column */}
-          <div className="lg:col-span-6">
-            <div className="relative rounded-2xl overflow-hidden hearth-card aspect-[4/3] lg:aspect-[5/4]">
+          {/* Hero Visual Column (Full Width Edge-to-Edge) */}
+          <div className="lg:col-span-6 min-w-0">
+            <div className="relative w-full rounded-2xl overflow-hidden hearth-card aspect-[4/3] lg:aspect-[5/4]">
               <HearthImage
                 src="/src/assets/images/hero_hearth_spread_1795776564637.jpg"
                 alt={
@@ -184,20 +186,18 @@ export function HomeScreen({
                     ? 'مائدة مناقيشو الطازجة من الفرن الحجري'
                     : 'Freshly baked Manaqeesho stone hearth spread'
                 }
-                className="w-full h-full object-cover"
+                className="block w-full h-full object-cover"
               />
 
-              {/* Top-left crisp organic badge */}
-              <div className="absolute top-4 end-4 px-3.5 py-1.5 rounded-full bg-[#193325]/90 backdrop-blur-sm text-[#fff8ef] text-xs font-bold">
+              <div className="absolute top-3 end-3 sm:top-4 sm:end-4 px-3 py-1 rounded-full bg-[#193325]/90 backdrop-blur-sm text-[#fff8ef] text-[11px] sm:text-xs font-bold">
                 {lang === 'ar' ? 'زعتر بلدي عضوي 100%' : '100% Organic Wild Zaatar'}
               </div>
 
-              {/* Bottom floating hearth card */}
-              <div className="absolute bottom-4 start-4 rounded-xl bg-[#fff8ef]/95 backdrop-blur-sm px-4 py-3 shadow-lg border border-[#2f4a3a]/10 max-w-xs">
-                <p className="text-[11px] font-bold text-[#764a23]">
+              <div className="absolute bottom-3 start-3 sm:bottom-4 sm:start-4 max-w-[calc(100%-1.5rem)] rounded-xl bg-[#fff8ef]/95 backdrop-blur-sm px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-lg border border-[#2f4a3a]/10">
+                <p className="text-[10px] sm:text-[11px] font-bold text-[#764a23]">
                   {lang === 'ar' ? 'مباشرة من الفرن' : 'Straight from the Hearth'}
                 </p>
-                <p className="text-sm font-extrabold text-[#1e1b14]">
+                <p className="text-xs sm:text-sm font-extrabold text-[#1e1b14]">
                   {lang === 'ar'
                     ? 'طازج وساخن على مدار اليوم'
                     : 'Warm & Fresh All Day Long'}
@@ -208,10 +208,10 @@ export function HomeScreen({
         </div>
       </section>
 
-      {/* 2. Most Ordered Section (Matching Screenshot 3) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
+      {/* 2. Most Ordered Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-5 sm:space-y-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-bold text-[#815500] mb-1">
               {lang === 'ar' ? 'مختارات زوارنا المفضلة' : 'Customer Favorites'}
             </p>
@@ -220,7 +220,7 @@ export function HomeScreen({
             </h2>
           </div>
 
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
             {homeCategories.map((cat) => {
               const active = featuredFilter === cat.id;
               return (
@@ -228,7 +228,7 @@ export function HomeScreen({
                   key={cat.id}
                   type="button"
                   onClick={() => setFeaturedFilter(cat.id)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-[#193325] text-[#fff8ef]'
                       : 'bg-white text-[#424843] border border-[#2f4a3a]/12 hover:bg-[#faf3e7]'
@@ -241,18 +241,18 @@ export function HomeScreen({
           </div>
         </div>
 
-        {/* 4-Column Product Cards (Fixed single-line price!) */}
+        {/* Product Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {displayedPopular.map((product) => (
             <article
               key={product.id}
-              className="hearth-card rounded-2xl overflow-hidden flex flex-col justify-between transition-transform duration-150 hover:-translate-y-0.5"
+              className="hearth-card rounded-2xl overflow-hidden flex flex-col justify-between min-w-0 transition-transform duration-150 hover:-translate-y-0.5"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f4ede1]">
                 <HearthImage
                   src={product.image}
                   alt={product.name[lang]}
-                  className="w-full h-full object-cover"
+                  className="block w-full h-full object-cover"
                 />
                 {product.badge && (
                   <span className="absolute top-3 start-3 px-2.5 py-1 rounded-full bg-[#193325]/90 text-[#fff8ef] text-[11px] font-bold">
@@ -261,10 +261,10 @@ export function HomeScreen({
                 )}
               </div>
 
-              <div className="p-4 flex-1 flex flex-col justify-between gap-4">
-                <div className="space-y-2">
+              <div className="p-4 flex-1 flex flex-col justify-between gap-4 min-w-0">
+                <div className="space-y-2 min-w-0">
                   <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="text-[15px] font-bold text-[#1e1b14] leading-snug">
+                    <h3 className="text-[15px] font-bold text-[#1e1b14] leading-snug min-w-0">
                       {product.name[lang]}
                     </h3>
                     <span className="text-sm font-extrabold text-[#815500] tabular-nums whitespace-nowrap shrink-0">
@@ -280,17 +280,19 @@ export function HomeScreen({
                   <button
                     type="button"
                     onClick={() => handleDirectWhatsAppItem(product)}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#f4ede1] hover:bg-[#e2a23b] text-[#193325] hover:text-[#1e1b14] text-xs font-bold transition-colors whitespace-nowrap"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#f4ede1] hover:bg-[#e2a23b] text-[#193325] hover:text-[#1e1b14] text-xs font-bold transition-colors whitespace-nowrap min-w-0"
                   >
                     <WhatsAppGlyph className="w-3.5 h-3.5 shrink-0" />
-                    <span>{lang === 'ar' ? 'اطلب عبر واتساب' : 'Order WhatsApp'}</span>
+                    <span className="truncate">
+                      {lang === 'ar' ? 'اطلب عبر واتساب' : 'Order WhatsApp'}
+                    </span>
                   </button>
                   <button
                     type="button"
                     onClick={() => onAddToCart(product, 1)}
                     aria-label={lang === 'ar' ? 'أضف للسلة' : 'Add to bag'}
                     title={lang === 'ar' ? 'أضف للسلة' : 'Add to bag'}
-                    className="p-2 rounded-xl bg-[#193325] hover:bg-[#2f4a3a] text-[#fff8ef] transition-colors shrink-0"
+                    className="p-2.5 rounded-xl bg-[#193325] hover:bg-[#2f4a3a] text-[#fff8ef] transition-colors shrink-0"
                   >
                     <ShoppingBag className="w-4 h-4" />
                   </button>
@@ -302,12 +304,12 @@ export function HomeScreen({
 
         {/* Breakfast / Office Delivery Promo Strip */}
         <div className="rounded-2xl bg-[#f4ede1] border border-[#2f4a3a]/10 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-full bg-[#ffddb2] text-[#714b00] flex items-center justify-center shrink-0">
+          <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#ffddb2] text-[#714b00] flex items-center justify-center shrink-0">
               <Utensils className="w-5 h-5" aria-hidden="true" />
             </div>
-            <div>
-              <h3 className="text-base font-extrabold text-[#1e1b14]">
+            <div className="min-w-0">
+              <h3 className="text-sm sm:text-base font-extrabold text-[#1e1b14]">
                 {lang === 'ar'
                   ? 'تبي توصيل سريع لبيتك أو مكتبك؟'
                   : 'Need Fast Delivery to Your Home or Office?'}
@@ -328,17 +330,19 @@ export function HomeScreen({
             )}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => onTrackWhatsAppClick(lang === 'ar' ? 'بوكس الفطور' : 'Breakfast Box')}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#193325] hover:bg-[#2f4a3a] text-[#fff8ef] text-xs font-bold transition-colors whitespace-nowrap shrink-0"
+            onClick={() =>
+              onTrackWhatsAppClick(lang === 'ar' ? 'بوكس الفطور' : 'Breakfast Box')
+            }
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#193325] hover:bg-[#2f4a3a] text-[#fff8ef] text-xs font-bold transition-colors whitespace-nowrap shrink-0"
           >
-            <WhatsAppGlyph className="w-4 h-4" />
+            <WhatsAppGlyph className="w-4 h-4 shrink-0" />
             <span>{lang === 'ar' ? 'طلب بوكس الفطور الآن' : 'Order Breakfast Box'}</span>
           </a>
         </div>
       </section>
 
-      {/* 3. Everything About Our Bakery (3 Equal-Height Cards matching Screenshot 3) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+      {/* 3. Everything About Our Bakery */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6 sm:space-y-8">
         <div className="text-center space-y-1.5">
           <p className="text-xs font-bold text-[#815500]">
             {lang === 'ar' ? 'عن قرب' : 'Up Close'}
@@ -351,8 +355,8 @@ export function HomeScreen({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Card 1: Story Summary */}
-          <article className="hearth-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+          {/* Card 1 */}
+          <article className="hearth-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0">
             <div className="space-y-3">
               <div className="w-10 h-10 rounded-full bg-[#f4ede1] text-[#193325] flex items-center justify-center">
                 <Flame className="w-5 h-5" aria-hidden="true" />
@@ -367,7 +371,7 @@ export function HomeScreen({
               </p>
               <ul className="space-y-1.5 pt-1 text-xs text-[#193325] font-medium">
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#815500]" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#815500] shrink-0" />
                   <span>
                     {lang === 'ar'
                       ? 'فرن حطب طبيعي 100% بحرارة موزونة'
@@ -375,7 +379,7 @@ export function HomeScreen({
                   </span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#815500]" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#815500] shrink-0" />
                   <span>
                     {lang === 'ar'
                       ? 'عجين مخمر ببطء دون محسنات صناعية'
@@ -383,7 +387,7 @@ export function HomeScreen({
                   </span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#815500]" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#815500] shrink-0" />
                   <span>
                     {lang === 'ar'
                       ? 'جبن عكاوي بلدي طازج يومياً'
@@ -407,9 +411,9 @@ export function HomeScreen({
             </div>
           </article>
 
-          {/* Card 2: Branches & Map */}
-          <article className="hearth-card rounded-2xl p-6 flex flex-col justify-between gap-4">
-            <div className="space-y-3">
+          {/* Card 2 */}
+          <article className="hearth-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+            <div className="space-y-3 min-w-0">
               <div className="w-10 h-10 rounded-full bg-[#f4ede1] text-[#193325] flex items-center justify-center">
                 <Navigation className="w-5 h-5" aria-hidden="true" />
               </div>
@@ -424,14 +428,16 @@ export function HomeScreen({
 
               <BranchMapGraphic lang={lang} selectedBranchId="all" compact />
 
-              <div className="space-y-1 text-xs pt-1">
+              <div className="space-y-1.5 text-xs pt-1">
                 {BRANCHES.map((branch) => (
                   <div
                     key={branch.id}
-                    className="flex items-center justify-between gap-2 text-[#424843]"
+                    className="flex items-center justify-between gap-2 text-[#424843] min-w-0"
                   >
-                    <span className="font-bold text-[#1e1b14]">{branch.name[lang]}</span>
-                    <span className="truncate max-w-[150px]">{branch.address[lang]}</span>
+                    <span className="font-bold text-[#1e1b14] shrink-0">
+                      {branch.name[lang]}
+                    </span>
+                    <span className="truncate min-w-0">{branch.address[lang]}</span>
                   </div>
                 ))}
               </div>
@@ -446,8 +452,8 @@ export function HomeScreen({
             </button>
           </article>
 
-          {/* Card 3: Hours & Direct Contact */}
-          <article className="hearth-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+          {/* Card 3 */}
+          <article className="hearth-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0">
             <div className="space-y-3">
               <div className="w-10 h-10 rounded-full bg-[#f4ede1] text-[#193325] flex items-center justify-center">
                 <Clock className="w-5 h-5" aria-hidden="true" />
@@ -457,19 +463,19 @@ export function HomeScreen({
               </h3>
 
               <div className="space-y-2 text-xs text-[#424843] pt-1">
-                <div className="flex justify-between">
+                <div className="flex justify-between gap-2">
                   <span>{lang === 'ar' ? 'السبت - الخميس:' : 'Sat – Thu:'}</span>
                   <span className="font-bold text-[#1e1b14] tabular-nums">
                     {lang === 'ar' ? '06:00 ص – 12:00 ليلاً' : '06:00 AM – 12:00 AM'}
                   </span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between gap-2">
                   <span>{lang === 'ar' ? 'يوم الجمعة:' : 'Friday Morning:'}</span>
                   <span className="font-bold text-[#1e1b14] tabular-nums">
                     {lang === 'ar' ? '06:00 ص – 11:30 ص' : '06:00 AM – 11:30 AM'}
                   </span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between gap-2">
                   <span>{lang === 'ar' ? 'الجمعة (مساءً):' : 'Friday Evening:'}</span>
                   <span className="font-bold text-[#1e1b14] tabular-nums">
                     {lang === 'ar' ? '01:00 م – 12:00 ليلاً' : '01:00 PM – 12:00 AM'}
@@ -495,8 +501,8 @@ export function HomeScreen({
                 onClick={() => onNavigate('contact')}
                 className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#faf3e7] hover:bg-[#eee7db] text-[#193325] text-xs font-bold transition-colors"
               >
-                <Phone className="w-3.5 h-3.5" />
-                <span>{lang === 'ar' ? 'اتصال / حجز' : 'Contact Form'}</span>
+                <Phone className="w-3.5 h-3.5 shrink-0" />
+                <span>{lang === 'ar' ? 'اتصال / حجز' : 'Contact'}</span>
               </button>
 
               <a
@@ -507,31 +513,33 @@ export function HomeScreen({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => onTrackWhatsAppClick(lang === 'ar' ? 'محادثة سريعة' : 'Quick Chat')}
+                onClick={() =>
+                  onTrackWhatsAppClick(lang === 'ar' ? 'محادثة سريعة' : 'Quick Chat')
+                }
                 className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#193325] hover:bg-[#2f4a3a] text-[#fff8ef] text-xs font-bold transition-colors"
               >
-                <WhatsAppGlyph className="w-3.5 h-3.5" />
-                <span>{lang === 'ar' ? 'محادثة واتساب' : 'WhatsApp Chat'}</span>
+                <WhatsAppGlyph className="w-3.5 h-3.5 shrink-0" />
+                <span>{lang === 'ar' ? 'واتساب' : 'WhatsApp'}</span>
               </a>
             </div>
           </article>
         </div>
 
         {/* Clean Testimonial Strip */}
-        <div className="rounded-2xl bg-white border border-[#2f4a3a]/8 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="flex -space-x-2 rtl:space-x-reverse">
-              <span className="w-9 h-9 rounded-full bg-[#193325] text-[#fff8ef] text-xs font-bold flex items-center justify-center border-2 border-white">
+        <div className="rounded-2xl bg-white border border-[#2f4a3a]/8 px-5 sm:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="flex items-center gap-1 shrink-0">
+              <span className="w-8 h-8 rounded-full bg-[#193325] text-[#fff8ef] text-xs font-bold flex items-center justify-center">
                 س
               </span>
-              <span className="w-9 h-9 rounded-full bg-[#2f4a3a] text-[#fff8ef] text-xs font-bold flex items-center justify-center border-2 border-white">
+              <span className="w-8 h-8 rounded-full bg-[#2f4a3a] text-[#fff8ef] text-xs font-bold flex items-center justify-center">
                 م
               </span>
-              <span className="w-9 h-9 rounded-full bg-[#815500] text-[#fff8ef] text-xs font-bold flex items-center justify-center border-2 border-white">
+              <span className="w-8 h-8 rounded-full bg-[#815500] text-[#fff8ef] text-xs font-bold flex items-center justify-center">
                 ع
               </span>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="text-sm font-bold text-[#1e1b14]">
                 {lang === 'ar'
                   ? '"أطيب منقوشة زعتر ذقتها بالرياض بلا منازع"'

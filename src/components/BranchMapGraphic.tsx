@@ -24,22 +24,21 @@ export function BranchMapGraphic({
   return (
     <div
       className={`relative w-full overflow-hidden rounded-xl border border-[#2f4a3a]/12 bg-[#e8ede5] ${
-        compact ? 'h-40' : 'h-72 sm:h-80'
+        compact ? 'h-40' : 'h-64 sm:h-80'
       }`}
     >
       {/* Clean Styled Cartographic Vector Backdrop */}
       <svg
         viewBox="0 0 800 420"
-        className="w-full h-full object-cover"
+        preserveAspectRatio="xMidYMid slice"
+        className="block w-full h-full"
         aria-hidden="true"
       >
         <rect width="800" height="420" fill="#eaefe6" />
-        {/* Green Parks */}
         <rect x="40" y="30" width="120" height="80" rx="14" fill="#d5e4cf" />
         <rect x="590" y="250" width="170" height="120" rx="18" fill="#d5e4cf" />
         <rect x="270" y="290" width="110" height="75" rx="12" fill="#dce8d7" />
 
-        {/* Arterial Highways */}
         <path
           d="M 0 130 Q 260 110 460 155 T 800 135"
           fill="none"
@@ -72,14 +71,12 @@ export function BranchMapGraphic({
           strokeWidth="8"
         />
 
-        {/* Subtle Secondary Grid */}
         <path
           d="M 110 0 L 110 420 M 350 0 L 350 420 M 0 65 L 800 65 M 0 340 L 800 340"
           stroke="#d7ded3"
           strokeWidth="2"
         />
 
-        {/* City Label */}
         <text
           x="365"
           y="212"
@@ -92,28 +89,33 @@ export function BranchMapGraphic({
         </text>
       </svg>
 
-      {/* Interactive Branch Pins */}
+      {/* Interactive Branch Pins (Safe Bounded Positioning on Mobile) */}
       {BRANCHES.map((branch) => {
         const isHighlighted =
           selectedBranchId === 'all' || selectedBranchId === branch.id;
         const isSelected = selectedBranchId === branch.id;
+        const safeX = Math.min(72, Math.max(28, branch.mapX));
 
         return (
           <button
             key={branch.id}
             type="button"
             onClick={() => onSelectBranch?.(branch)}
-            style={{ left: `${branch.mapX}%`, top: `${branch.mapY}%` }}
-            className={`absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold shadow-md transition-transform ${
+            style={{ left: `${safeX}%`, top: `${branch.mapY}%` }}
+            className={`absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-bold shadow-md transition-transform ${
               isSelected
-                ? 'bg-[#e2a23b] text-[#1e1b14] scale-110 z-20 ring-4 ring-[#e2a23b]/30'
+                ? 'bg-[#e2a23b] text-[#1e1b14] scale-105 z-20 ring-4 ring-[#e2a23b]/30'
                 : isHighlighted
                 ? 'bg-[#193325] text-[#fff8ef] hover:scale-105 z-10'
                 : 'bg-white/85 text-[#424843] opacity-70'
             }`}
           >
-            <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            {!compact && <span className="whitespace-nowrap">{branch.name[lang]}</span>}
+            <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
+            {!compact && (
+              <span className="whitespace-nowrap max-w-[95px] sm:max-w-none truncate">
+                {branch.name[lang]}
+              </span>
+            )}
           </button>
         );
       })}
@@ -123,10 +125,10 @@ export function BranchMapGraphic({
         href={activeBranch.mapsQuery}
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 hover:bg-white text-[#193325] text-xs font-bold shadow-sm transition-colors"
+        className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 hover:bg-white text-[#193325] text-[11px] sm:text-xs font-bold shadow-sm transition-colors max-w-[calc(100%-1.5rem)]"
       >
-        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-        <span>
+        <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+        <span className="truncate">
           {compact
             ? lang === 'ar'
               ? 'افتح الموقع على خرائط Google'

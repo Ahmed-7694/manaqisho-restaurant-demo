@@ -175,7 +175,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fff8ef] text-[#1e1b14]">
+    <div className="min-h-screen w-full flex flex-col bg-[#fff8ef] text-[#1e1b14] overflow-x-clip">
       <Header
         lang={lang}
         activeView={activeView}
@@ -185,7 +185,7 @@ export default function App() {
         onOpenCart={() => setIsCartOpen(true)}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 min-w-0 w-full">
         {activeView === 'home' && (
           <HomeScreen
             lang={lang}
@@ -235,28 +235,57 @@ export default function App() {
 
       <Footer lang={lang} onNavigate={handleNavigate} />
 
-      {/* Floating Bottom WhatsApp Quick-Order Pill (Matching all 4 screenshots) */}
-      <button
-        type="button"
-        onClick={() => setIsCartOpen(true)}
-        className="fixed bottom-4 end-4 z-40 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#feba51] hover:bg-[#e2a23b] text-[#1e1b14] text-xs sm:text-sm font-extrabold hearth-golden-shadow transition-transform hover:scale-[1.02]"
-      >
-        <WhatsAppGlyph className="w-4 h-4 shrink-0" />
-        <span>
-          {lang === 'ar' ? 'اطلب الآن عبر واتساب' : 'Order Now via WhatsApp'}
-        </span>
-        {cartCount > 0 && (
-          <span className="tabular-nums px-2 py-0.5 rounded-full bg-[#193325] text-[#fff8ef] text-[11px]">
-            {cartCount}
+      {/* Mobile: Compact Full-Width Bottom Bar (<= 52px high) — Never Covers Card Text */}
+      {!isCartOpen && (
+        <div className="md:hidden fixed bottom-2.5 inset-x-3 z-40">
+          <button
+            type="button"
+            onClick={() => setIsCartOpen(true)}
+            className="w-full h-12 px-4 rounded-full bg-[#feba51] hover:bg-[#e2a23b] text-[#1e1b14] hearth-golden-shadow flex items-center justify-between gap-2 text-xs font-extrabold"
+          >
+            <span className="inline-flex items-center gap-2">
+              <WhatsAppGlyph className="w-4 h-4 text-[#193325] shrink-0" />
+              <span>
+                {lang === 'ar' ? 'اطلب الآن عبر واتساب' : 'Order Now via WhatsApp'}
+              </span>
+            </span>
+            <span className="tabular-nums px-2.5 py-0.5 rounded-full bg-[#193325] text-[#fff8ef] text-[11px]">
+              {cartCount > 0
+                ? lang === 'ar'
+                  ? `${cartCount} أصناف`
+                  : `${cartCount} items`
+                : lang === 'ar'
+                ? 'فتح السلة'
+                : 'Open Bag'}
+            </span>
+          </button>
+        </div>
+      )}
+
+      {/* Desktop: Floating Bottom-Corner Pill */}
+      {!isCartOpen && (
+        <button
+          type="button"
+          onClick={() => setIsCartOpen(true)}
+          className="hidden md:inline-flex fixed bottom-5 end-5 z-40 items-center gap-2 px-5 py-3 rounded-full bg-[#feba51] hover:bg-[#e2a23b] text-[#1e1b14] text-sm font-extrabold hearth-golden-shadow transition-transform hover:scale-[1.02]"
+        >
+          <WhatsAppGlyph className="w-4 h-4 shrink-0" />
+          <span>
+            {lang === 'ar' ? 'اطلب الآن عبر واتساب' : 'Order Now via WhatsApp'}
           </span>
-        )}
-      </button>
+          {cartCount > 0 && (
+            <span className="tabular-nums px-2 py-0.5 rounded-full bg-[#193325] text-[#fff8ef] text-[11px]">
+              {cartCount}
+            </span>
+          )}
+        </button>
+      )}
 
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-40 px-5 py-2.5 rounded-full bg-[#193325] text-[#fff8ef] text-xs font-bold shadow-lg whitespace-nowrap"
+          className="fixed bottom-18 md:bottom-20 inset-x-4 sm:inset-x-auto sm:start-1/2 sm:-translate-x-1/2 sm:rtl:translate-x-1/2 z-40 px-4 py-2.5 rounded-full bg-[#193325] text-[#fff8ef] text-xs font-bold shadow-lg text-center"
         >
           {toast}
         </div>

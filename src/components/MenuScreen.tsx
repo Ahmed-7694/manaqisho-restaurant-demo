@@ -68,16 +68,16 @@ export function MenuScreen({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12 space-y-8">
-      {/* 1. Menu Header & Delivery Speed Card (Matching Screenshot 4) */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div className="space-y-2 max-w-2xl">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-12 space-y-6 sm:space-y-8 min-w-0">
+      {/* 1. Menu Header & Delivery Speed Card */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="space-y-2 max-w-2xl min-w-0">
           <p className="text-xs font-bold text-[#815500]">
             {lang === 'ar'
               ? 'أفران الحطب المشتعلة الآن'
               : 'Woodfired Hearths Lit Now'}
           </p>
-          <h1 className="text-3xl sm:text-[40px] font-extrabold text-[#1e1b14]">
+          <h1 className="text-2xl sm:text-[40px] font-extrabold text-[#1e1b14]">
             {lang === 'ar'
               ? 'قائمة المخبز وطيبات الفرن'
               : 'Bakery Menu & Oven Favorites'}
@@ -89,11 +89,11 @@ export function MenuScreen({
           </p>
         </div>
 
-        <div className="hearth-card rounded-2xl px-5 py-4 flex items-center gap-3.5 shrink-0">
+        <div className="hearth-card rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 flex items-center gap-3.5 shrink-0">
           <div className="w-10 h-10 rounded-full bg-[#193325] text-[#fff8ef] flex items-center justify-center shrink-0">
             <Truck className="w-5 h-5" aria-hidden="true" />
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="text-sm font-extrabold text-[#1e1b14]">
               {lang === 'ar' ? 'توصيل دافئ وسريع' : 'Warm Express Delivery'}
             </p>
@@ -109,7 +109,7 @@ export function MenuScreen({
       {/* 2. Category Tabs, Search & Vegetarian Toggle */}
       <div className="space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          <div className="flex flex-wrap items-center gap-2">
             {CATEGORIES.map((cat) => {
               const active = selectedCategory === cat.id;
               const count = categoryCounts[cat.id] || 0;
@@ -118,7 +118,7 @@ export function MenuScreen({
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-4 py-2 rounded-full text-xs font-bold transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+                  className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold transition-colors whitespace-nowrap shrink-0 tabular-nums ${
                     active
                       ? 'bg-[#193325] text-[#fff8ef]'
                       : 'bg-white text-[#1e1b14] border border-[#2f4a3a]/12 hover:bg-[#faf3e7]'
@@ -130,8 +130,8 @@ export function MenuScreen({
             })}
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <div className="relative flex-1 sm:w-64">
+          <div className="flex items-center gap-2.5 w-full lg:w-auto shrink-0">
+            <div className="relative flex-1 lg:w-64 min-w-0">
               <Search
                 className="w-4 h-4 text-[#764a23] absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none"
                 aria-hidden="true"
@@ -188,7 +188,7 @@ export function MenuScreen({
         </div>
       </div>
 
-      {/* 3. 3-Column Product Grid (Matching Screenshot 4) */}
+      {/* 3. Product Grid */}
       {filteredProducts.length === 0 ? (
         <div className="hearth-card rounded-2xl p-10 text-center space-y-3">
           <p className="text-base font-bold text-[#1e1b14]">
@@ -207,13 +207,13 @@ export function MenuScreen({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {filteredProducts.map((product) => {
             const qty = getQty(product.id);
             return (
               <article
                 key={product.id}
-                className={`hearth-card rounded-2xl overflow-hidden flex flex-col justify-between transition-transform duration-150 ${
+                className={`hearth-card rounded-2xl overflow-hidden flex flex-col justify-between min-w-0 transition-transform duration-150 ${
                   product.available ? 'hover:-translate-y-0.5' : 'opacity-75'
                 }`}
               >
@@ -221,7 +221,7 @@ export function MenuScreen({
                   <HearthImage
                     src={product.image}
                     alt={product.name[lang]}
-                    className="w-full h-full object-cover"
+                    className="block w-full h-full object-cover"
                   />
 
                   {product.badge && (
@@ -241,8 +241,8 @@ export function MenuScreen({
                   </span>
                 </div>
 
-                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                  <div className="space-y-1.5">
+                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4 min-w-0">
+                  <div className="space-y-1.5 min-w-0">
                     <h2 className="text-base font-extrabold text-[#1e1b14]">
                       {product.name[lang]}
                     </h2>
@@ -251,15 +251,14 @@ export function MenuScreen({
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2 pt-2">
-                    {/* Quantity Stepper */}
+                  <div className="flex items-center gap-2 pt-1 min-w-0">
                     <div className="inline-flex items-center rounded-full border border-[#2f4a3a]/15 bg-[#faf3e7] px-1 py-1 shrink-0">
                       <button
                         type="button"
                         disabled={!product.available}
                         onClick={() => setQty(product.id, -1)}
                         aria-label={lang === 'ar' ? 'تقليل' : 'Decrease'}
-                        className="w-6 h-6 rounded-full flex items-center justify-center text-[#193325] hover:bg-white disabled:opacity-40"
+                        className="w-7 h-7 rounded-full flex items-center justify-center text-[#193325] hover:bg-white disabled:opacity-40"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
@@ -271,21 +270,20 @@ export function MenuScreen({
                         disabled={!product.available}
                         onClick={() => setQty(product.id, 1)}
                         aria-label={lang === 'ar' ? 'زيادة' : 'Increase'}
-                        className="w-6 h-6 rounded-full flex items-center justify-center text-[#193325] hover:bg-white disabled:opacity-40"
+                        className="w-7 h-7 rounded-full flex items-center justify-center text-[#193325] hover:bg-white disabled:opacity-40"
                       >
                         <Plus className="w-3 h-3" />
                       </button>
                     </div>
 
-                    {/* Direct WhatsApp Button */}
                     <button
                       type="button"
                       disabled={!product.available}
                       onClick={() => handleOrderNow(product)}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full bg-[#feba51] hover:bg-[#e2a23b] text-[#1e1b14] text-xs font-extrabold transition-colors disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full bg-[#feba51] hover:bg-[#e2a23b] text-[#1e1b14] text-xs font-extrabold transition-colors disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap min-w-0"
                     >
                       <WhatsAppGlyph className="w-3.5 h-3.5 shrink-0" />
-                      <span>
+                      <span className="truncate">
                         {product.available
                           ? lang === 'ar'
                             ? 'اطلب الآن'
@@ -296,7 +294,6 @@ export function MenuScreen({
                       </span>
                     </button>
 
-                    {/* Add to Multi-Item Bag */}
                     <button
                       type="button"
                       disabled={!product.available}
@@ -305,7 +302,7 @@ export function MenuScreen({
                       aria-label={lang === 'ar' ? 'أضف إلى السلة' : 'Add to Bag'}
                       className="p-2.5 rounded-full bg-[#193325] hover:bg-[#2f4a3a] text-[#fff8ef] transition-colors disabled:opacity-45 shrink-0"
                     >
-                      <ShoppingBag className="w-3.5 h-3.5" />
+                      <ShoppingBag className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
@@ -315,9 +312,9 @@ export function MenuScreen({
         </div>
       )}
 
-      {/* 4. Deep Olive Catering & Heritage Banner (Matching Screenshot 4 Bottom) */}
-      <section className="rounded-3xl bg-[#193325] text-[#fff8ef] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-7 space-y-4">
+      {/* 4. Deep Olive Catering & Heritage Banner */}
+      <section className="rounded-3xl bg-[#193325] text-[#fff8ef] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+        <div className="lg:col-span-7 space-y-4 min-w-0">
           <p className="text-xs font-bold text-[#feba51]">
             {lang === 'ar' ? 'سر المخبز اللبناني العريق' : 'The Levantine Hearth Secret'}
           </p>
@@ -332,7 +329,7 @@ export function MenuScreen({
               : 'Slow cold fermentation creates a light, airy crumb, while natural oak embers over 400°C blister the edges in minutes.'}
           </p>
 
-          <div className="flex flex-wrap items-center gap-6 pt-2 text-xs font-bold text-[#feba51]">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-2 text-xs font-bold text-[#feba51]">
             <span>
               {lang === 'ar' ? 'طحين عضوي غير مبيض' : 'Unbleached Organic Flour'}
             </span>
@@ -344,7 +341,7 @@ export function MenuScreen({
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-2xl bg-[#2f4a3a] border border-white/10 p-6 text-center space-y-3.5">
+        <div className="lg:col-span-5 rounded-2xl bg-[#2f4a3a] border border-white/10 p-5 sm:p-6 text-center space-y-3.5 min-w-0">
           <h3 className="text-lg font-extrabold text-[#fff8ef]">
             {lang === 'ar' ? 'لديكم حفلة أو مناسبة؟' : 'Planning an Event or Gathering?'}
           </h3>

@@ -172,16 +172,16 @@ export function DashboardScreen({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-6">
-      {/* 1. Dashboard Header Row (Matching Screenshot 1) */}
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 space-y-6 min-w-0">
+      {/* 1. Dashboard Header Row */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-start gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-white border border-[#2f4a3a]/12 flex items-center justify-center text-[#193325] shadow-sm shrink-0">
-            <Store className="w-6 h-6" aria-hidden="true" />
+        <div className="flex items-start gap-3 min-w-0">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white border border-[#2f4a3a]/12 flex items-center justify-center text-[#193325] shadow-sm shrink-0">
+            <Store className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
           </div>
-          <div>
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <h1 className="text-2xl sm:text-[28px] font-extrabold text-[#1e1b14]">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h1 className="text-xl sm:text-[28px] font-extrabold text-[#1e1b14]">
                 {lang === 'ar' ? 'لوحة تحكم مناقيشو' : 'Manaqeesho Control Panel'}
               </h1>
               <span className="px-2.5 py-0.5 rounded-full bg-[#ffddb2] text-[#714b00] text-[11px] font-bold">
@@ -196,13 +196,13 @@ export function DashboardScreen({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => setIsAddOpen(true)}
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#feba51] hover:bg-[#e2a23b] text-[#1e1b14] text-xs font-extrabold transition-colors"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 shrink-0" />
             <span>{lang === 'ar' ? 'إضافة صنف جديد' : 'Add New Item'}</span>
           </button>
 
@@ -211,7 +211,7 @@ export function DashboardScreen({
             onClick={onPublishSync}
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#193325] hover:bg-[#2f4a3a] text-[#fff8ef] text-xs font-bold transition-colors"
           >
-            <RefreshCw className="w-3.5 h-3.5" />
+            <RefreshCw className="w-3.5 h-3.5 shrink-0" />
             <span>
               {lang === 'ar' ? 'نشر للموقع والواتساب' : 'Publish to Storefront'}
             </span>
@@ -222,68 +222,67 @@ export function DashboardScreen({
             onClick={handleExportJson}
             title={lang === 'ar' ? 'تصدير القائمة JSON' : 'Export Menu JSON'}
             aria-label={lang === 'ar' ? 'تصدير القائمة' : 'Export Menu'}
-            className="w-10 h-10 rounded-full border border-[#2f4a3a]/15 bg-white hover:bg-[#faf3e7] flex items-center justify-center text-[#193325] transition-colors"
+            className="w-10 h-10 rounded-full border border-[#2f4a3a]/15 bg-white hover:bg-[#faf3e7] flex items-center justify-center text-[#193325] transition-colors shrink-0"
           >
             <Download className="w-4 h-4" />
           </button>
         </div>
       </div>
 
-      {/* 2. 4 KPI Cards Row (Matching Screenshot 1) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="hearth-card rounded-2xl p-5 flex items-center justify-between gap-3">
-          <div>
-            <p className="text-xs font-semibold text-[#424843]">
-              {lang === 'ar' ? 'إجمالي الأصناف المتاحة' : 'Total Available Items'}
+      {/* 2. 4 KPI Cards Row (2x2 on Mobile, 4x1 on Desktop) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="hearth-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-2 min-w-0">
+          <div className="min-w-0">
+            <p className="text-[11px] sm:text-xs font-semibold text-[#424843]">
+              {lang === 'ar' ? 'الأصناف المتاحة' : 'Available Items'}
             </p>
-            <div className="text-3xl font-extrabold text-[#1e1b14] tabular-nums mt-1">
+            <div className="text-2xl sm:text-3xl font-extrabold text-[#1e1b14] tabular-nums mt-1">
               {availableCount}
-              <span className="text-xs font-semibold text-[#424843] ms-1.5">
-                {lang === 'ar' ? `من ${products.length} صنف` : `/ ${products.length}`}
+              <span className="text-[11px] font-semibold text-[#424843] ms-1">
+                /{products.length}
               </span>
             </div>
-            <p className="text-[11px] text-[#764a23] mt-1">
-              {lang === 'ar' ? 'مربوط مباشرة بقائمة الموقع' : 'Synced live to storefront'}
+            <p className="text-[10px] sm:text-[11px] text-[#764a23] mt-1 truncate">
+              {lang === 'ar' ? 'مربوط بالموقع' : 'Synced live'}
             </p>
           </div>
-          <div className="w-11 h-11 rounded-full bg-[#f4ede1] text-[#193325] flex items-center justify-center shrink-0">
+          <div className="hidden sm:flex w-11 h-11 rounded-full bg-[#f4ede1] text-[#193325] items-center justify-center shrink-0">
             <Store className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="hearth-card rounded-2xl p-5 flex items-center justify-between gap-3">
-          <div>
-            <p className="text-xs font-semibold text-[#424843]">
-              {lang === 'ar' ? 'طلبات الواتساب اليوم' : 'WhatsApp Orders Today'}
+        <div className="hearth-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-2 min-w-0">
+          <div className="min-w-0">
+            <p className="text-[11px] sm:text-xs font-semibold text-[#424843]">
+              {lang === 'ar' ? 'طلبات الواتساب' : 'WhatsApp Orders'}
             </p>
-            <div className="text-3xl font-extrabold text-[#815500] tabular-nums mt-1">
+            <div className="text-2xl sm:text-3xl font-extrabold text-[#815500] tabular-nums mt-1">
               {whatsappOrdersCount}
-              <span className="text-xs font-bold text-[#193325] ms-1.5">↑ +18%</span>
             </div>
-            <p className="text-[11px] text-[#424843] mt-1">
-              {lang === 'ar' ? 'الرقم: 201508952844' : 'Target: 201508952844'}
+            <p className="text-[10px] sm:text-[11px] text-[#424843] mt-1 tabular-nums truncate">
+              201508952844
             </p>
           </div>
-          <div className="w-11 h-11 rounded-full bg-[#ffddb2] text-[#714b00] flex items-center justify-center shrink-0">
+          <div className="hidden sm:flex w-11 h-11 rounded-full bg-[#ffddb2] text-[#714b00] items-center justify-center shrink-0">
             <MessageSquare className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="hearth-card rounded-2xl p-5 flex items-center justify-between gap-3">
+        <div className="hearth-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-2 min-w-0">
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-[#424843]">
-              {lang === 'ar' ? 'الأكثر طلباً هذا الأسبوع' : 'Top Item This Week'}
+            <p className="text-[11px] sm:text-xs font-semibold text-[#424843]">
+              {lang === 'ar' ? 'الأكثر طلباً' : 'Top Item'}
             </p>
-            <div className="text-base font-extrabold text-[#1e1b14] truncate mt-1.5">
+            <div className="text-xs sm:text-base font-extrabold text-[#1e1b14] truncate mt-1.5">
               {topProduct?.name[lang]}
             </div>
-            <p className="text-[11px] text-[#424843] tabular-nums mt-1">
+            <p className="text-[10px] sm:text-[11px] text-[#424843] tabular-nums mt-1">
               {lang === 'ar'
-                ? `${topProduct?.weeklyOrders || 0} رغيف مباع`
-                : `${topProduct?.weeklyOrders || 0} baked this week`}
+                ? `${topProduct?.weeklyOrders || 0} مباع`
+                : `${topProduct?.weeklyOrders || 0} sold`}
             </p>
           </div>
-          <div className="w-11 h-11 rounded-full bg-[#f4ede1] text-[#815500] flex items-center justify-center shrink-0">
+          <div className="hidden sm:flex w-11 h-11 rounded-full bg-[#f4ede1] text-[#815500] items-center justify-center shrink-0">
             <Flame className="w-5 h-5" />
           </div>
         </div>
@@ -291,22 +290,20 @@ export function DashboardScreen({
         <button
           type="button"
           onClick={() => setOvenTemp((t) => (t === 340 ? 380 : 340))}
-          className="rounded-2xl bg-[#193325] text-[#fff8ef] p-5 flex items-center justify-between gap-3 text-start hover:bg-[#2f4a3a] transition-colors"
+          className="rounded-2xl bg-[#193325] text-[#fff8ef] p-4 sm:p-5 flex items-center justify-between gap-2 text-start hover:bg-[#2f4a3a] transition-colors min-w-0"
         >
-          <div>
-            <p className="text-xs text-[#cbead4]">
-              {lang === 'ar' ? 'حالة الأفران الحالية' : 'Current Hearth Status'}
+          <div className="min-w-0">
+            <p className="text-[11px] sm:text-xs text-[#cbead4]">
+              {lang === 'ar' ? 'حالة الأفران' : 'Hearth Status'}
             </p>
-            <div className="text-lg font-extrabold text-[#feba51] mt-1">
-              {lang === 'ar' ? 'جاهزية كاملة' : 'Peak Readiness'}
+            <div className="text-sm sm:text-lg font-extrabold text-[#feba51] mt-1 truncate">
+              {lang === 'ar' ? 'جاهزية كاملة' : 'Peak Ready'}
             </div>
-            <p className="text-[11px] text-[#cbead4] tabular-nums mt-1">
-              {lang === 'ar'
-                ? `حرارة فرن الحطب: ${ovenTemp}°C`
-                : `Woodfire Temp: ${ovenTemp}°C`}
+            <p className="text-[10px] sm:text-[11px] text-[#cbead4] tabular-nums mt-1">
+              {ovenTemp}°C
             </p>
           </div>
-          <div className="w-11 h-11 rounded-full bg-white/10 text-[#feba51] flex items-center justify-center shrink-0">
+          <div className="hidden sm:flex w-11 h-11 rounded-full bg-white/10 text-[#feba51] items-center justify-center shrink-0">
             <Flame className="w-5 h-5" />
           </div>
         </button>
@@ -314,7 +311,7 @@ export function DashboardScreen({
 
       {/* 3. Filter Pills & Search */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        <div className="flex flex-wrap items-center gap-2">
           {CATEGORIES.map((cat) => {
             const active = selectedCategory === cat.id;
             return (
@@ -357,12 +354,12 @@ export function DashboardScreen({
         </div>
       </div>
 
-      {/* 4. Editable Menu Table (Fixed Clean Columns & Unclipped Inputs) */}
-      <div className="hearth-card rounded-2xl overflow-hidden">
-        <div className="px-5 py-3 bg-[#f4ede1] border-b border-[#2f4a3a]/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#764a23]">
+      {/* 4. Responsive Menu Management Container */}
+      <div className="hearth-card rounded-2xl overflow-hidden min-w-0">
+        <div className="px-4 sm:px-5 py-3 bg-[#f4ede1] border-b border-[#2f4a3a]/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#764a23]">
           <span>
             {lang === 'ar'
-              ? 'ملاحظة لصاحب المخبز: يمكنك تعديل السعر أو التوفر أو رسالة الواتساب مباشرة داخل الجدول وتنعكس فوراً في المنيو.'
+              ? 'ملاحظة: يمكنك تعديل السعر أو التوفر أو رسالة الواتساب مباشرة وتنعكس فوراً في المنيو.'
               : 'Tip: Edit price, availability, or WhatsApp template inline to update the live storefront immediately.'}
           </span>
           <span className="font-bold text-[#193325]">
@@ -370,8 +367,125 @@ export function DashboardScreen({
           </span>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-start border-collapse min-w-[820px]">
+        {/* Mobile Stacked Cards View (< md) — Zero Horizontal Scroll */}
+        <div className="md:hidden divide-y divide-[#2f4a3a]/10">
+          {pagedProducts.map((product) => {
+            const catLabel =
+              CATEGORIES.find((c) => c.id === product.category)?.label[lang] ||
+              product.category;
+
+            return (
+              <div key={product.id} className="p-4 space-y-3 bg-white">
+                <div className="flex items-start gap-3">
+                  <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#f4ede1] border border-[#2f4a3a]/10 shrink-0">
+                    <HearthImage
+                      src={product.image}
+                      alt={product.name[lang]}
+                      className="block w-full h-full object-cover"
+                    />
+                  </div>
+
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-start justify-between gap-2">
+                      <h2 className="text-sm font-extrabold text-[#1e1b14] leading-snug">
+                        {product.name.ar}
+                      </h2>
+                      <button
+                        type="button"
+                        onClick={() => onDeleteProduct(product.id)}
+                        aria-label={lang === 'ar' ? 'حذف الصنف' : 'Delete item'}
+                        className="p-1.5 rounded-lg text-[#764a23] hover:bg-[#ffdad6] hover:text-[#93000a] shrink-0"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <p className="text-[11px] text-[#424843] mt-0.5">{product.name.en}</p>
+                    <span className="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-[#faf3e7] border border-[#2f4a3a]/10 text-[10px] font-semibold text-[#193325]">
+                      {catLabel}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Price + Availability Row */}
+                <div className="flex items-center justify-between gap-3 pt-1">
+                  <div className="flex items-center gap-1.5">
+                    <label className="text-xs font-bold text-[#424843]">
+                      {lang === 'ar' ? 'السعر:' : 'Price:'}
+                    </label>
+                    <input
+                      type="number"
+                      min={1}
+                      step={0.5}
+                      dir="ltr"
+                      value={product.price}
+                      aria-label={`${product.name[lang]} price`}
+                      onChange={(e) =>
+                        onUpdateProduct(product.id, {
+                          price: Math.max(1, Number(e.target.value) || 1),
+                        })
+                      }
+                      className="hearth-input w-20 rounded-lg px-2 py-1.5 text-xs font-extrabold tabular-nums text-center"
+                    />
+                    <span className="text-xs text-[#424843]">{CURRENCY_LABEL[lang]}</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onUpdateProduct(product.id, {
+                        available: !product.available,
+                      })
+                    }
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors whitespace-nowrap ${
+                      product.available
+                        ? 'bg-[#cbead4] text-[#052013]'
+                        : 'bg-[#ffdad6] text-[#93000a]'
+                    }`}
+                  >
+                    {product.available
+                      ? lang === 'ar'
+                        ? 'متوفر بالفرن'
+                        : 'In Stock'
+                      : lang === 'ar'
+                      ? 'نفدت الكمية'
+                      : 'Sold Out'}
+                  </button>
+                </div>
+
+                {/* WhatsApp Template Row */}
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={product.whatsappTemplate}
+                    aria-label={`${product.name[lang]} WhatsApp message`}
+                    onChange={(e) =>
+                      onUpdateProduct(product.id, {
+                        whatsappTemplate: e.target.value,
+                      })
+                    }
+                    className="hearth-input flex-1 min-w-0 rounded-lg px-3 py-2 text-xs"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => handleCopyTemplate(product)}
+                    aria-label={lang === 'ar' ? 'نسخ الرسالة' : 'Copy template'}
+                    className="p-2 rounded-lg border border-[#2f4a3a]/12 bg-[#faf3e7] text-[#193325] shrink-0"
+                  >
+                    {copiedId === product.id ? (
+                      <Check className="w-4 h-4 text-[#2f4a3a]" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop Data Table View (>= md) */}
+        <div className="hidden md:block overflow-x-auto">
+          <table className="w-full text-start border-collapse">
             <thead>
               <tr className="border-b border-[#2f4a3a]/10 text-[11px] font-bold text-[#424843] bg-[#faf3e7]">
                 <th className="py-3 px-4 text-start w-20">
@@ -410,7 +524,7 @@ export function DashboardScreen({
                         <HearthImage
                           src={product.image}
                           alt={product.name[lang]}
-                          className="w-full h-full object-cover"
+                          className="block w-full h-full object-cover"
                         />
                       </div>
                     </td>
@@ -526,7 +640,7 @@ export function DashboardScreen({
         </div>
 
         {/* Table Footer Pagination */}
-        <div className="px-5 py-3.5 bg-[#faf3e7] border-t border-[#2f4a3a]/10 flex flex-wrap items-center justify-between gap-3 text-xs text-[#424843]">
+        <div className="px-4 sm:px-5 py-3.5 bg-[#faf3e7] border-t border-[#2f4a3a]/10 flex flex-wrap items-center justify-between gap-3 text-xs text-[#424843]">
           <span className="tabular-nums">
             {lang === 'ar'
               ? `عرض ${pagedProducts.length} من أصل ${filtered.length} صنف`
@@ -580,13 +694,13 @@ export function DashboardScreen({
         </div>
       </div>
 
-      {/* 5. Bottom Promo Creator Strip (Matching Screenshot 1) */}
+      {/* 5. Bottom Promo Creator Strip */}
       <div className="rounded-2xl bg-[#f4ede1] border border-[#2f4a3a]/10 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
+        <div className="flex items-start sm:items-center gap-3.5 min-w-0">
           <div className="w-10 h-10 rounded-full bg-[#ffddb2] text-[#714b00] flex items-center justify-center shrink-0">
             <Lightbulb className="w-5 h-5" aria-hidden="true" />
           </div>
-          <div>
+          <div className="min-w-0">
             <h2 className="text-sm sm:text-base font-extrabold text-[#1e1b14]">
               {lang === 'ar'
                 ? 'تريد إضافة عرض مؤقت لليوم فقط؟'
@@ -607,7 +721,7 @@ export function DashboardScreen({
         <button
           type="button"
           onClick={() => setIsPromoOpen(true)}
-          className="px-5 py-2.5 rounded-full bg-[#815500] hover:bg-[#643b15] text-white text-xs font-extrabold transition-colors whitespace-nowrap shrink-0"
+          className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#815500] hover:bg-[#643b15] text-white text-xs font-extrabold transition-colors whitespace-nowrap shrink-0"
         >
           {promo.active
             ? lang === 'ar'
@@ -622,13 +736,13 @@ export function DashboardScreen({
       {/* Add Item Modal */}
       {isAddOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1e1b14]/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1e1b14]/50 p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
         >
           <form
             onSubmit={handleCreateProduct}
-            className="hearth-card rounded-2xl bg-[#fff8ef] w-full max-w-lg p-6 space-y-4"
+            className="hearth-card rounded-2xl bg-[#fff8ef] w-full max-w-lg p-5 sm:p-6 space-y-4 my-auto"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-extrabold text-[#1e1b14]">
@@ -759,13 +873,13 @@ export function DashboardScreen({
       {/* Promo Modal */}
       {isPromoOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1e1b14]/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1e1b14]/50 p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
         >
           <form
             onSubmit={handleSavePromoForm}
-            className="hearth-card rounded-2xl bg-[#fff8ef] w-full max-w-md p-6 space-y-4"
+            className="hearth-card rounded-2xl bg-[#fff8ef] w-full max-w-md p-5 sm:p-6 space-y-4 my-auto"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-extrabold text-[#1e1b14]">
